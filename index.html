@@ -163,6 +163,33 @@
         </p>
 
     </main>
+<div id="ficha">Cargando información del equipo...</div>
 
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get('id');
+
+  fetch('equipos.json')
+    .then(res => res.json())
+    .then(datos => {
+      const equipo = datos[id];
+      const contenedor = document.getElementById('ficha');
+
+      if (!equipo) {
+        contenedor.innerHTML = '<h2>Equipo no encontrado</h2>';
+        return;
+      }
+
+      contenedor.innerHTML = `
+        <h1>Activo: ${id}</h1>
+        <p><strong>Tipo:</strong> ${equipo.tipo}</p>
+        <p><strong>Marca / Modelo:</strong> ${equipo.marca} ${equipo.modelo}</p>
+        <p><strong>No. Serie:</strong> ${equipo.serie}</p>
+        <p><strong>Usuario en custodia:</strong> ${equipo.usuario}</p>
+        <p><strong>Estatus responsiva:</strong> ${equipo.estatus_responsiva}</p>
+        <a href="${equipo.pdf}" target="_blank">Ver Responsiva Digital (PDF)</a>
+      `;
+    });
+</script>
 </body>
 </html>
