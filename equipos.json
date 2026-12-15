@@ -1,0 +1,20 @@
+{
+  "DVIT-072": {
+    "tipo": "Laptop",
+    "marca": "HP",
+    "modelo": "15-EG0500LA",
+    "serie": "5CD2505MTC",
+    "usuario": "	Jimena Gonzáles Diaz",
+    "estatus_responsiva": "Firmada",
+    "pdf": "pdfs/DVIT-072.pdf"
+  },
+  "DVIT-073": {
+    "tipo": "Laptop",
+    "marca": "HP",
+    "modelo": "15-EG0510LA",
+    "serie": "5CD325H8N7",
+    "usuario": "Leonardo Fidel Jimenez Garcia",
+    "estatus_responsiva": "Firmada",
+    "pdf": "pdfs/DVIT-073.pdf"
+  }
+}
