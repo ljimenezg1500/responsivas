@@ -1,12 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Responsiva de equipo | DOVER</title>
-
     <style>
         * {
             box-sizing: border-box;
@@ -68,6 +65,22 @@
             overflow-wrap: anywhere;
         }
 
+        .btn-pdf {
+            display: inline-block;
+            margin-bottom: 15px;
+            padding: 10px 18px;
+            background: #0b3d91;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-pdf:hover {
+            background: #082d6b;
+        }
+
         iframe {
             display: block;
             width: 100%;
@@ -83,113 +96,114 @@
             margin-top: 20px;
         }
 
+        .error {
+            text-align: center;
+            padding: 40px 20px;
+            color: #b91c1c;
+        }
+
         @media (max-width: 600px) {
-            body {
-                padding: 8px;
-            }
-
-            .contenedor {
-                margin: 5px auto;
-                padding: 15px;
-            }
-
-            .datos {
-                grid-template-columns: 1fr;
-            }
-
-            iframe {
-                height: 75vh;
-            }
+            body { padding: 8px; }
+            .contenedor { margin: 5px auto; padding: 15px; }
+            .datos { grid-template-columns: 1fr; }
+            iframe { height: 75vh; }
         }
     </style>
 </head>
 
 <body>
 
-    <main class="contenedor">
-
-        <h1>Responsiva de equipo</h1>
-
-        <section>
-            <h2>Información del equipo</h2>
-
-            <div class="datos">
-
-                <div class="dato">
-                    <span class="etiqueta">Equipo</span>
-                    <span class="valor">Laptop</span>
-                </div>
-
-                <div class="dato">
-                    <span class="etiqueta">Marca</span>
-                    <span class="valor">HP</span>
-                </div>
-
-                <div class="dato">
-                    <span class="etiqueta">Modelo</span>
-                    <span class="valor">15-FC0288LA</span>
-                </div>
-
-                <div class="dato">
-                    <span class="etiqueta">Número de serie</span>
-                    <span class="valor">5CD5414HBH</span>
-                </div>
-
-                <div class="dato">
-                    <span class="etiqueta">Custodio</span>
-                    <span class="valor">Jessica Sanchez Aguilar</span>
-                </div>
-
-                <div class="dato">
-                    <span class="etiqueta">Puesto</span>
-                    <span class="valor">Digital Analyst</span>
-                </div>
-
-            </div>
-        </section>
-
-        <section>
-            <h2>Documento de responsiva</h2>
-
-            <iframe
-                src="https://ljimenezg1500.github.io/responsivas/Responsiva_jessica.pdf"
-                title="Responsiva de equipo">
-            </iframe>
-
-        </section>
-
-        <p class="aviso">
-            Documento de consulta DOVER.
-        </p>
-
+    <main class="contenedor" id="contenido">
+        <p style="text-align:center;">Cargando información del equipo...</p>
     </main>
-<div id="ficha">Cargando información del equipo...</div>
 
-<script>
-  const params = new URLSearchParams(window.location.search);
-  const id = params.get('id');
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const contenedor = document.getElementById('contenido');
 
-  fetch('equipos.json')
-    .then(res => res.json())
-    .then(datos => {
-      const equipo = datos[id];
-      const contenedor = document.getElementById('ficha');
+        if (!id) {
+            contenedor.innerHTML = `
+                <div class="error">
+                    <h2>Falta el ID del equipo</h2>
+                    <p>Agrega <strong>?id=DVIT-072</strong> al final de la dirección web.</p>
+                </div>`;
+        } else {
+            fetch('equipos.json')
+                .then(res => res.json())
+                .then(datos => {
+                    const equipo = datos[id];
 
-      if (!equipo) {
-        contenedor.innerHTML = '<h2>Equipo no encontrado</h2>';
-        return;
-      }
+                    if (!equipo) {
+                        contenedor.innerHTML = `
+                            <div class="error">
+                                <h2>Equipo "${id}" no encontrado</h2>
+                                <p>Verifica que el ID exista en tu archivo equipos.json.</p>
+                            </div>`;
+                        return;
+                    }
 
-      contenedor.innerHTML = `
-        <h1>Activo: ${id}</h1>
-        <p><strong>Tipo:</strong> ${equipo.tipo}</p>
-        <p><strong>Marca / Modelo:</strong> ${equipo.marca} ${equipo.modelo}</p>
-        <p><strong>No. Serie:</strong> ${equipo.serie}</p>
-        <p><strong>Usuario en custodia:</strong> ${equipo.usuario}</p>
-        <p><strong>Estatus responsiva:</strong> ${equipo.estatus_responsiva}</p>
-        <a href="${equipo.pdf}" target="_blank">Ver Responsiva Digital (PDF)</a>
-      `;
-    });
-</script>
+                    // Acepta distintos nombres de campo por si cambiaste alguno en tu JSON
+                    const tipo = equipo.tipo || equipo.equipo || '-';
+                    const marca = equipo.marca || '-';
+                    const modelo = equipo.modelo || '-';
+                    const serie = equipo.serie || '-';
+                    const custodio = equipo.usuario || equipo.custodio || '-';
+                    const extraLabel = equipo.puesto ? 'Puesto' : 'Estatus responsiva';
+                    const extraValor = equipo.puesto || equipo.estatus_responsiva || '-';
+                    const rutaPdf = equipo.pdf || `pdfs/${id}.pdf`;
+
+                    contenedor.innerHTML = `
+                        <h1>Responsiva de equipo (${id})</h1>
+
+                        <section>
+                            <h2>Información del equipo</h2>
+                            <div class="datos">
+                                <div class="dato">
+                                    <span class="etiqueta">Equipo</span>
+                                    <span class="valor">${tipo}</span>
+                                </div>
+                                <div class="dato">
+                                    <span class="etiqueta">Marca</span>
+                                    <span class="valor">${marca}</span>
+                                </div>
+                                <div class="dato">
+                                    <span class="etiqueta">Modelo</span>
+                                    <span class="valor">${modelo}</span>
+                                </div>
+                                <div class="dato">
+                                    <span class="etiqueta">Número de serie</span>
+                                    <span class="valor">${serie}</span>
+                                </div>
+                                <div class="dato">
+                                    <span class="etiqueta">Custodio</span>
+                                    <span class="valor">${custodio}</span>
+                                </div>
+                                <div class="dato">
+                                    <span class="etiqueta">${extraLabel}</span>
+                                    <span class="valor">${extraValor}</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section>
+                            <h2>Documento de responsiva</h2>
+                            <a class="btn-pdf" href="${rutaPdf}" target="_blank">Abrir / Descargar PDF</a>
+                            <iframe src="${rutaPdf}" title="Responsiva de ${id}"></iframe>
+                        </section>
+
+                        <p class="aviso">Documento de consulta DOVER.</p>
+                    `;
+                })
+                .catch(() => {
+                    contenedor.innerHTML = `
+                        <div class="error">
+                            <h2>Error al leer equipos.json</h2>
+                            <p>Revisa que el archivo se llame exactamente <strong>equipos.json</strong> y no tenga comas de más.</p>
+                        </div>`;
+                });
+        }
+    </script>
+
 </body>
 </html>
