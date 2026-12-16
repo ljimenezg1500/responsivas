@@ -17,13 +17,13 @@
     "estatus_responsiva": "Firmada",
     "pdf": "pdfs/DVIT-073.pdf"
 
-    "DVIT-073": {
+    "DVIT-075": {
     "tipo": "Laptop",
     "marca": "HP",
     "modelo": "15-EG0510LA",
     "serie": "5CD2518V25",
     "usuario": "RAFAEL MANUEL MORALES VARGAS",
     "estatus_responsiva": "Firmada",
-    "pdf": "pdfs/DVIT-073.pdf"
+    "pdf": "pdfs/DVIT-075.pdf"
   }
 }
